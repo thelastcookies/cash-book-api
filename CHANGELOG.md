@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/thelastcookies/cash-book-api/compare/v0.1.0...v0.2.0) (2026-12-08)
+
+
+### Features
+
+* 扩展查询接口，支持关键字和时间范围查询 ([997f3ef](https://github.com/thelastcookies/cash-book-api/commit/997f3ef200e9fcf4fa47b7dc73afd73cc4630fca))
+
 ## 0.1.0 (2026-11-05)
 
 
