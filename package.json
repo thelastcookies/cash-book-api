@@ -33,7 +33,7 @@
 		"koa-body": "^6.0.1",
 		"koa-response-time": "^2.1.0",
 		"log4js": "^6.9.1",
-		"nanoid": "^5.0.9"
+		"nanoid": "5.1.16"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^19.3.0",

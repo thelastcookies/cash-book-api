@@ -1,4 +1,6 @@
 import type { Context } from 'koa';
+import { dayjs } from '../utils/date/index.ts';
+import type { RecordListQueryParams } from '../service/types/index.d.ts';
 import { recordService } from '../service';
 
 export const save = async (ctx: Context) => {
@@ -14,28 +16,68 @@ export const save = async (ctx: Context) => {
   ctx.body = resBody;
 };
 
-export const list = async (ctx: Context) => {
-  const { page = '1', pageSize = '10', record, amount } = ctx.query as {
-    page?: string;
-    pageSize?: string;
-    record?: string;
-    amount?: string;
-  };
+/** 校验时间字符串是否有效 */
+const isValidDate = (value?: string) => !value || dayjs(value).isValid();
 
-  const pageNum = Math.max(1, Number(page));
-  const pageSizeNum = Math.max(1, Number(pageSize));
-  const skip = (pageNum - 1) * pageSizeNum;
+/** 判断时间字符串是否仅包含年月日（不含时分） */
+const isDateOnly = (value: string) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(value.trim());
+
+/**
+ * 查询记录列表：支持关键词、金额、创建时间范围过滤。
+ * 传入 page/pageSize 时按分页返回，否则返回全部命中结果（批量查询场景）
+ */
+export const list = async (ctx: Context) => {
+  const { page = '1', pageSize = '10', keyword, amount, startTime, endTime } = ctx.query as RecordListQueryParams;
+
+  // 时间范围校验：必须为可解析的日期，且开始时间不能晚于结束时间
+  if (!isValidDate(startTime) || !isValidDate(endTime)) {
+    ctx.status = 400;
+    ctx.body = { msg: '时间格式无效，支持年月日（2026-12-01）或年月日时分（2026-12-01 09:30）' };
+    return;
+  }
+  if (startTime && endTime && dayjs(startTime).isAfter(dayjs(endTime))) {
+    ctx.status = 400;
+    ctx.body = { msg: '开始时间不能晚于结束时间' };
+    return;
+  }
 
   const where: Record<string, any> = {};
-  if (record) where.record = { contains: record };
+  if (keyword) where.record = { contains: keyword };
   if (amount) where.amount = Number(amount);
 
+  // 时间范围过滤：startTime <= createdAt <= endTime
+  if (startTime || endTime) {
+    const createdAtRange: Record<string, Date> = {};
+    if (startTime) {
+      createdAtRange.gte = dayjs(startTime).toDate();
+    }
+    if (endTime) {
+      // 仅传年月日时取当天结束时刻；带时分则精确到该分钟结束
+      createdAtRange.lte = isDateOnly(endTime)
+        ? dayjs(endTime).endOf('day').toDate()
+        : dayjs(endTime).endOf('minute').toDate();
+    }
+    where.createdAt = createdAtRange;
+  }
+
+  const orderBy: Record<string, string>[] = [{ createdAt: 'desc' }, { id: 'desc' }];
+
+  // 是否启用分页：同时存在 page 与 pageSize 时生效
+  const isPaginated = page !== undefined && pageSize !== undefined;
+  const pageNum = Math.max(1, Number(page));
+  const pageSizeNum = Math.max(1, Number(pageSize));
+
   const [list, total] = await Promise.all([
-    recordService.getRecordList({ skip, take: pageSizeNum, where, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] }),
+    recordService.getRecordList({
+      skip: isPaginated ? (pageNum - 1) * pageSizeNum : undefined,
+      take: isPaginated ? pageSizeNum : undefined,
+      where,
+      orderBy,
+    }),
     recordService.getRecordCount(where),
   ]);
 
-  ctx.body = { list, total, page: pageNum, pageSize: pageSizeNum };
+  ctx.body = isPaginated ? { list, total, page: pageNum, pageSize: pageSizeNum } : { list, total };
 };
 
 export const detail = async (ctx: Context) => {

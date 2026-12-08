@@ -29,7 +29,10 @@ app.use(bodyParser({ jsonLimit: '250mb' }));
 app.use(router.routes()).use(router.allowedMethods());
 
 app.listen(PORT, () => console.log(`
-🚀 Server ready at: http://${ipAddr}:${PORT}`),
+🚀 Server ready at:
+   - Local:   http://localhost:${PORT}
+   - Network: http://${ipAddr}:${PORT}
+   `),
 );
 
 // 屏蔽默认错误输出
