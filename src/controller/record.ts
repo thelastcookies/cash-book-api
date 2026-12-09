@@ -6,13 +6,18 @@ import { recordService } from '../service';
 export const save = async (ctx: Context) => {
   const req = ctx.request.body;
 
+  // 更新判定：优先取路径参数 id（PUT /:id），其次取 body 中的 id（POST 携带 id 更新）
+  const rawId = ctx.params.id ?? req.id;
+  const id = Number(rawId);
+  const isUpdate = rawId !== undefined && rawId !== null && !isNaN(id);
+
   let resBody;
-  if ('id' in req) {
-    resBody = await recordService.updateRecord(req.id, req);
+  if (isUpdate) {
+    resBody = await recordService.updateRecord(id, req);
   } else {
     resBody = await recordService.saveRecord(req);
   }
-  ctx.status = 'id' in ctx.request.body ? 200 : 201;
+  ctx.status = isUpdate ? 200 : 201;
   ctx.body = resBody;
 };
 
@@ -27,7 +32,7 @@ const isDateOnly = (value: string) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(value.trim(
  * 传入 page/pageSize 时按分页返回，否则返回全部命中结果（批量查询场景）
  */
 export const list = async (ctx: Context) => {
-  const { page = '1', pageSize = '10', keyword, amount, startTime, endTime } = ctx.query as RecordListQueryParams;
+  const { page, pageSize, keyword, amount, startTime, endTime } = ctx.query as RecordListQueryParams;
 
   // 时间范围校验：必须为可解析的日期，且开始时间不能晚于结束时间
   if (!isValidDate(startTime) || !isValidDate(endTime)) {

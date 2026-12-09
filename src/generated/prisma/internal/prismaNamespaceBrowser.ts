@@ -76,7 +76,8 @@ export const BaseRecordScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   record: 'record',
-  amount: 'amount'
+  amount: 'amount',
+  isReimbursed: 'isReimbursed'
 } as const
 
 export type BaseRecordScalarFieldEnum = (typeof BaseRecordScalarFieldEnum)[keyof typeof BaseRecordScalarFieldEnum]

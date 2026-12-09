@@ -42,6 +42,7 @@ export type BaseRecordMinAggregateOutputType = {
   updatedAt: Date | null
   record: string | null
   amount: number | null
+  isReimbursed: boolean | null
 }
 
 export type BaseRecordMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type BaseRecordMaxAggregateOutputType = {
   updatedAt: Date | null
   record: string | null
   amount: number | null
+  isReimbursed: boolean | null
 }
 
 export type BaseRecordCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type BaseRecordCountAggregateOutputType = {
   updatedAt: number
   record: number
   amount: number
+  isReimbursed: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type BaseRecordMinAggregateInputType = {
   updatedAt?: true
   record?: true
   amount?: true
+  isReimbursed?: true
 }
 
 export type BaseRecordMaxAggregateInputType = {
@@ -86,6 +90,7 @@ export type BaseRecordMaxAggregateInputType = {
   updatedAt?: true
   record?: true
   amount?: true
+  isReimbursed?: true
 }
 
 export type BaseRecordCountAggregateInputType = {
@@ -94,6 +99,7 @@ export type BaseRecordCountAggregateInputType = {
   updatedAt?: true
   record?: true
   amount?: true
+  isReimbursed?: true
   _all?: true
 }
 
@@ -189,6 +195,7 @@ export type BaseRecordGroupByOutputType = {
   updatedAt: Date
   record: string | null
   amount: number | null
+  isReimbursed: boolean
   _count: BaseRecordCountAggregateOutputType | null
   _avg: BaseRecordAvgAggregateOutputType | null
   _sum: BaseRecordSumAggregateOutputType | null
@@ -220,6 +227,7 @@ export type BaseRecordWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"BaseRecord"> | Date | string
   record?: Prisma.StringNullableFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableFilter<"BaseRecord"> | number | null
+  isReimbursed?: Prisma.BoolFilter<"BaseRecord"> | boolean
 }
 
 export type BaseRecordOrderByWithRelationInput = {
@@ -228,6 +236,7 @@ export type BaseRecordOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   record?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
+  isReimbursed?: Prisma.SortOrder
   _relevance?: Prisma.BaseRecordOrderByRelevanceInput
 }
 
@@ -240,6 +249,7 @@ export type BaseRecordWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"BaseRecord"> | Date | string
   record?: Prisma.StringNullableFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableFilter<"BaseRecord"> | number | null
+  isReimbursed?: Prisma.BoolFilter<"BaseRecord"> | boolean
 }, "id">
 
 export type BaseRecordOrderByWithAggregationInput = {
@@ -248,6 +258,7 @@ export type BaseRecordOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   record?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
+  isReimbursed?: Prisma.SortOrder
   _count?: Prisma.BaseRecordCountOrderByAggregateInput
   _avg?: Prisma.BaseRecordAvgOrderByAggregateInput
   _max?: Prisma.BaseRecordMaxOrderByAggregateInput
@@ -264,6 +275,7 @@ export type BaseRecordScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BaseRecord"> | Date | string
   record?: Prisma.StringNullableWithAggregatesFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableWithAggregatesFilter<"BaseRecord"> | number | null
+  isReimbursed?: Prisma.BoolWithAggregatesFilter<"BaseRecord"> | boolean
 }
 
 export type BaseRecordCreateInput = {
@@ -271,6 +283,7 @@ export type BaseRecordCreateInput = {
   updatedAt?: Date | string
   record?: string | null
   amount?: number | null
+  isReimbursed?: boolean
 }
 
 export type BaseRecordUncheckedCreateInput = {
@@ -279,6 +292,7 @@ export type BaseRecordUncheckedCreateInput = {
   updatedAt?: Date | string
   record?: string | null
   amount?: number | null
+  isReimbursed?: boolean
 }
 
 export type BaseRecordUpdateInput = {
@@ -286,6 +300,7 @@ export type BaseRecordUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BaseRecordUncheckedUpdateInput = {
@@ -294,6 +309,7 @@ export type BaseRecordUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BaseRecordCreateManyInput = {
@@ -302,6 +318,7 @@ export type BaseRecordCreateManyInput = {
   updatedAt?: Date | string
   record?: string | null
   amount?: number | null
+  isReimbursed?: boolean
 }
 
 export type BaseRecordUpdateManyMutationInput = {
@@ -309,6 +326,7 @@ export type BaseRecordUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BaseRecordUncheckedUpdateManyInput = {
@@ -317,6 +335,7 @@ export type BaseRecordUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BaseRecordOrderByRelevanceInput = {
@@ -331,6 +350,7 @@ export type BaseRecordCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  isReimbursed?: Prisma.SortOrder
 }
 
 export type BaseRecordAvgOrderByAggregateInput = {
@@ -344,6 +364,7 @@ export type BaseRecordMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  isReimbursed?: Prisma.SortOrder
 }
 
 export type BaseRecordMinOrderByAggregateInput = {
@@ -352,6 +373,7 @@ export type BaseRecordMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  isReimbursed?: Prisma.SortOrder
 }
 
 export type BaseRecordSumOrderByAggregateInput = {
@@ -375,6 +397,10 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -391,6 +417,7 @@ export type BaseRecordSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   record?: boolean
   amount?: boolean
+  isReimbursed?: boolean
 }, ExtArgs["result"]["baseRecord"]>
 
 
@@ -401,9 +428,10 @@ export type BaseRecordSelectScalar = {
   updatedAt?: boolean
   record?: boolean
   amount?: boolean
+  isReimbursed?: boolean
 }
 
-export type BaseRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "record" | "amount", ExtArgs["result"]["baseRecord"]>
+export type BaseRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "record" | "amount" | "isReimbursed", ExtArgs["result"]["baseRecord"]>
 
 export type $BaseRecordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BaseRecord"
@@ -414,6 +442,7 @@ export type $BaseRecordPayload<ExtArgs extends runtime.Types.Extensions.Internal
     updatedAt: Date
     record: string | null
     amount: number | null
+    isReimbursed: boolean
   }, ExtArgs["result"]["baseRecord"]>
   composites: {}
 }
@@ -788,6 +817,7 @@ export interface BaseRecordFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"BaseRecord", 'DateTime'>
   readonly record: Prisma.FieldRef<"BaseRecord", 'String'>
   readonly amount: Prisma.FieldRef<"BaseRecord", 'Float'>
+  readonly isReimbursed: Prisma.FieldRef<"BaseRecord", 'Boolean'>
 }
     
 

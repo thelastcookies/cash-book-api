@@ -594,7 +594,8 @@ export const BaseRecordScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   record: 'record',
-  amount: 'amount'
+  amount: 'amount',
+  isReimbursed: 'isReimbursed'
 } as const
 
 export type BaseRecordScalarFieldEnum = (typeof BaseRecordScalarFieldEnum)[keyof typeof BaseRecordScalarFieldEnum]
@@ -675,6 +676,13 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**

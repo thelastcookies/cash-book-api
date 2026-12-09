@@ -8,11 +8,12 @@ datasource db {
 }
 
 model BaseRecord {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
-  updatedAt DateTime @updatedAt @map("updated_at")
-  record    String?  @db.VarChar(255)
-  amount    Float?   @default(0)
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  record       String?  @db.VarChar(255)
+  amount       Float?   @default(0)
+  isReimbursed Boolean  @default(false) @map("is_reimbursed")
 
   @@map("base_record")
 }
@@ -23,7 +24,7 @@ model User {
   updatedAt    DateTime @updatedAt @map("updated_at")
   username     String   @unique @db.VarChar(50)
   password     String   @db.VarChar(255)
-  refreshToken String?  @db.VarChar(500) @map("refresh_token")
+  refreshToken String?  @map("refresh_token") @db.VarChar(500)
 
   @@map("user")
 }
