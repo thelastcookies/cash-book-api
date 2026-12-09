@@ -34,3 +34,26 @@ export const updateRecord = (id: number, data: BaseRecordUpdateInput) => {
 export const deleteRecord = (id: number) => {
   return prisma.baseRecord.delete({ where: { id } });
 };
+
+/** 月度金额统计行：month 为月份（1-12），total 为该月 amount 总和 */
+export interface MonthlyAmountStat {
+  month: number;
+  total: number;
+}
+
+/** 统计指定时间范围内各月份的 amount 总和（左闭右开区间），已报销记录不参与统计 */
+export const getMonthlyAmountSum = async (start: Date, end: Date): Promise<MonthlyAmountStat[]> => {
+  // 金额列可空，使用 IFNULL 保证总和为 0 而非 NULL
+  const rows = await prisma.$queryRaw<{ month: number; total: number }[]>`
+    SELECT MONTH(created_at) AS month, IFNULL(SUM(amount), 0) AS total
+    FROM base_record
+    WHERE created_at >= ${start} AND created_at < ${end} AND is_reimbursed = 0
+    GROUP BY MONTH(created_at)
+    ORDER BY month
+  `;
+  // mysql2 可能将聚合结果返回为字符串，统一转换为 number 并保留两位小数，消除 Float 累加的浮点尾差
+  return rows.map((row) => ({
+    month: Number(row.month),
+    total: Math.round(Number(row.total) * 100) / 100,
+  }));
+};

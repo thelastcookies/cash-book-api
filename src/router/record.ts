@@ -8,6 +8,7 @@ const router = new Router({
 
 // router.use(authMiddleware);
 router.get('/', recordController.list);
+router.get('/statistics', recordController.statistics);
 router.get('/:id', recordController.detail);
 router.post('/', recordController.save);
 router.put('/:id', recordController.save);

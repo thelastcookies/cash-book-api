@@ -1,6 +1,6 @@
 import type { Context } from 'koa';
 import { dayjs } from '../utils/date/index.ts';
-import type { RecordListQueryParams } from '../service/types/index.d.ts';
+import type { RecordListQueryParams, RecordStatQueryParams } from '../service/types/index.d.ts';
 import { recordService } from '../service';
 
 export const save = async (ctx: Context) => {
@@ -83,6 +83,33 @@ export const list = async (ctx: Context) => {
   ]);
 
   ctx.body = isPaginated ? { list, total, page: pageNum, pageSize: pageSizeNum } : { list, total };
+};
+
+/** 校验年份字符串是否为四位数字 */
+const isValidYear = (value?: string) => /^\d{4}$/.test(value ?? '');
+
+/**
+ * 年度统计：按月汇总 amount 总和。
+ * 未出现记录的月份总和为 0，保证固定返回 12 个月
+ */
+export const statistics = async (ctx: Context) => {
+  const { year } = ctx.query as RecordStatQueryParams;
+  if (!isValidYear(year)) {
+    ctx.status = 400;
+    ctx.body = { msg: '年份格式无效，示例：2026' };
+    return;
+  }
+
+  const yearNum = Number(year);
+  // 本地时区的年度起止时间（左闭右开），与列表查询的时间过滤口径一致
+  const start = dayjs(`${yearNum}-01-01`).startOf('year').toDate();
+  const end = dayjs(start).add(1, 'year').toDate();
+
+  const rows = await recordService.getMonthlyAmountSum(start, end);
+  ctx.body = Array.from({ length: 12 }, (_, i) => ({
+    month: i + 1,
+    total: rows.find((row) => row.month === i + 1)?.total ?? 0,
+  }));
 };
 
 export const detail = async (ctx: Context) => {

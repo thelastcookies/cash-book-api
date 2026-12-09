@@ -13,3 +13,9 @@ export interface RecordListQueryParams {
   /** 结束时间（含），按 createdAt 过滤；支持年月日（2026-12-01）或年月日时分（2026-12-01 09:30） */
   endTime?: string;
 }
+
+/** record 年度统计请求参数（GET /record/statistics） */
+export interface RecordStatQueryParams {
+  /** 统计年份，四位数字，如 2026 */
+  year?: string;
+}
