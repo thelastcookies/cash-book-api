@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/thelastcookies/cash-book-api/compare/v0.2.0...v0.3.0) (2026-12-09)
+
+
+### Features
+
+* 扩展 record 表字段，完善 update 接口 ([508185a](https://github.com/thelastcookies/cash-book-api/commit/508185a47d1629fed7cfaa6c25e34e3f6faacf3e))
+* 新增 record 按月统计接口 ([7dd402f](https://github.com/thelastcookies/cash-book-api/commit/7dd402f93a685276ab7d028f142e6d99a5fc9c68))
+
+
+### Bug Fixes
+
+* 修复时区引起的统计数据问题 ([d1fbb2f](https://github.com/thelastcookies/cash-book-api/commit/d1fbb2ffee11b07b2afd0f67442fccb3e4b62fc0))
+
 ## [0.2.0](https://github.com/thelastcookies/cash-book-api/compare/v0.1.0...v0.2.0) (2026-12-08)
 
 
