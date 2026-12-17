@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   BaseRecord: 'BaseRecord',
+  Category: 'Category',
   User: 'User'
 } as const
 
@@ -77,10 +78,22 @@ export const BaseRecordScalarFieldEnum = {
   updatedAt: 'updatedAt',
   record: 'record',
   amount: 'amount',
-  isReimbursed: 'isReimbursed'
+  isReimbursed: 'isReimbursed',
+  categoryId: 'categoryId'
 } as const
 
 export type BaseRecordScalarFieldEnum = (typeof BaseRecordScalarFieldEnum)[keyof typeof BaseRecordScalarFieldEnum]
+
+
+export const CategoryScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  name: 'name',
+  remark: 'remark'
+} as const
+
+export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -116,6 +129,14 @@ export const BaseRecordOrderByRelevanceFieldEnum = {
 } as const
 
 export type BaseRecordOrderByRelevanceFieldEnum = (typeof BaseRecordOrderByRelevanceFieldEnum)[keyof typeof BaseRecordOrderByRelevanceFieldEnum]
+
+
+export const CategoryOrderByRelevanceFieldEnum = {
+  name: 'name',
+  remark: 'remark'
+} as const
+
+export type CategoryOrderByRelevanceFieldEnum = (typeof CategoryOrderByRelevanceFieldEnum)[keyof typeof CategoryOrderByRelevanceFieldEnum]
 
 
 export const UserOrderByRelevanceFieldEnum = {

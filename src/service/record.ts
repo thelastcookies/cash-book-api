@@ -1,8 +1,11 @@
 import { prisma } from '../prisma.ts';
-import type { BaseRecordCreateInput, BaseRecordUpdateInput } from '../generated/prisma/models/BaseRecord.ts';
+import type { BaseRecordUncheckedCreateInput, BaseRecordUncheckedUpdateInput } from '../generated/prisma/models/BaseRecord.ts';
 
 export const getRecordById = (id: number) => {
-  return prisma.baseRecord.findUnique({ where: { id } });
+  return prisma.baseRecord.findUnique({
+    where: { id },
+    include: { category: { select: { id: true, name: true } } },
+  });
 };
 
 export const getRecordList = (params: {
@@ -23,11 +26,11 @@ export const getRecordCount = (where?: Record<string, any>) => {
   return prisma.baseRecord.count({ where });
 };
 
-export const saveRecord = (data: BaseRecordCreateInput) => {
+export const saveRecord = (data: BaseRecordUncheckedCreateInput) => {
   return prisma.baseRecord.create({ data });
 };
 
-export const updateRecord = (id: number, data: BaseRecordUpdateInput) => {
+export const updateRecord = (id: number, data: BaseRecordUncheckedUpdateInput) => {
   return prisma.baseRecord.update({ where: { id }, data });
 };
 

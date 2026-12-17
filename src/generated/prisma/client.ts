@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type BaseRecord = Prisma.BaseRecordModel
 /**
+ * Model Category
+ * * 消费类别，供 AI 对录入记录自动分类，并允许手动增改查维护
+ */
+export type Category = Prisma.CategoryModel
+/**
  * Model User
  * 
  */

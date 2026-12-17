@@ -29,11 +29,13 @@ export type AggregateBaseRecord = {
 export type BaseRecordAvgAggregateOutputType = {
   id: number | null
   amount: number | null
+  categoryId: number | null
 }
 
 export type BaseRecordSumAggregateOutputType = {
   id: number | null
   amount: number | null
+  categoryId: number | null
 }
 
 export type BaseRecordMinAggregateOutputType = {
@@ -43,6 +45,7 @@ export type BaseRecordMinAggregateOutputType = {
   record: string | null
   amount: number | null
   isReimbursed: boolean | null
+  categoryId: number | null
 }
 
 export type BaseRecordMaxAggregateOutputType = {
@@ -52,6 +55,7 @@ export type BaseRecordMaxAggregateOutputType = {
   record: string | null
   amount: number | null
   isReimbursed: boolean | null
+  categoryId: number | null
 }
 
 export type BaseRecordCountAggregateOutputType = {
@@ -61,6 +65,7 @@ export type BaseRecordCountAggregateOutputType = {
   record: number
   amount: number
   isReimbursed: number
+  categoryId: number
   _all: number
 }
 
@@ -68,11 +73,13 @@ export type BaseRecordCountAggregateOutputType = {
 export type BaseRecordAvgAggregateInputType = {
   id?: true
   amount?: true
+  categoryId?: true
 }
 
 export type BaseRecordSumAggregateInputType = {
   id?: true
   amount?: true
+  categoryId?: true
 }
 
 export type BaseRecordMinAggregateInputType = {
@@ -82,6 +89,7 @@ export type BaseRecordMinAggregateInputType = {
   record?: true
   amount?: true
   isReimbursed?: true
+  categoryId?: true
 }
 
 export type BaseRecordMaxAggregateInputType = {
@@ -91,6 +99,7 @@ export type BaseRecordMaxAggregateInputType = {
   record?: true
   amount?: true
   isReimbursed?: true
+  categoryId?: true
 }
 
 export type BaseRecordCountAggregateInputType = {
@@ -100,6 +109,7 @@ export type BaseRecordCountAggregateInputType = {
   record?: true
   amount?: true
   isReimbursed?: true
+  categoryId?: true
   _all?: true
 }
 
@@ -196,6 +206,7 @@ export type BaseRecordGroupByOutputType = {
   record: string | null
   amount: number | null
   isReimbursed: boolean
+  categoryId: number | null
   _count: BaseRecordCountAggregateOutputType | null
   _avg: BaseRecordAvgAggregateOutputType | null
   _sum: BaseRecordSumAggregateOutputType | null
@@ -228,6 +239,8 @@ export type BaseRecordWhereInput = {
   record?: Prisma.StringNullableFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableFilter<"BaseRecord"> | number | null
   isReimbursed?: Prisma.BoolFilter<"BaseRecord"> | boolean
+  categoryId?: Prisma.IntNullableFilter<"BaseRecord"> | number | null
+  category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
 }
 
 export type BaseRecordOrderByWithRelationInput = {
@@ -237,6 +250,8 @@ export type BaseRecordOrderByWithRelationInput = {
   record?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
   isReimbursed?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.CategoryOrderByWithRelationInput
   _relevance?: Prisma.BaseRecordOrderByRelevanceInput
 }
 
@@ -250,6 +265,8 @@ export type BaseRecordWhereUniqueInput = Prisma.AtLeast<{
   record?: Prisma.StringNullableFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableFilter<"BaseRecord"> | number | null
   isReimbursed?: Prisma.BoolFilter<"BaseRecord"> | boolean
+  categoryId?: Prisma.IntNullableFilter<"BaseRecord"> | number | null
+  category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
 }, "id">
 
 export type BaseRecordOrderByWithAggregationInput = {
@@ -259,6 +276,7 @@ export type BaseRecordOrderByWithAggregationInput = {
   record?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrderInput | Prisma.SortOrder
   isReimbursed?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BaseRecordCountOrderByAggregateInput
   _avg?: Prisma.BaseRecordAvgOrderByAggregateInput
   _max?: Prisma.BaseRecordMaxOrderByAggregateInput
@@ -276,6 +294,7 @@ export type BaseRecordScalarWhereWithAggregatesInput = {
   record?: Prisma.StringNullableWithAggregatesFilter<"BaseRecord"> | string | null
   amount?: Prisma.FloatNullableWithAggregatesFilter<"BaseRecord"> | number | null
   isReimbursed?: Prisma.BoolWithAggregatesFilter<"BaseRecord"> | boolean
+  categoryId?: Prisma.IntNullableWithAggregatesFilter<"BaseRecord"> | number | null
 }
 
 export type BaseRecordCreateInput = {
@@ -284,6 +303,7 @@ export type BaseRecordCreateInput = {
   record?: string | null
   amount?: number | null
   isReimbursed?: boolean
+  category?: Prisma.CategoryCreateNestedOneWithoutRecordsInput
 }
 
 export type BaseRecordUncheckedCreateInput = {
@@ -293,6 +313,7 @@ export type BaseRecordUncheckedCreateInput = {
   record?: string | null
   amount?: number | null
   isReimbursed?: boolean
+  categoryId?: number | null
 }
 
 export type BaseRecordUpdateInput = {
@@ -301,6 +322,7 @@ export type BaseRecordUpdateInput = {
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  category?: Prisma.CategoryUpdateOneWithoutRecordsNestedInput
 }
 
 export type BaseRecordUncheckedUpdateInput = {
@@ -310,6 +332,7 @@ export type BaseRecordUncheckedUpdateInput = {
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type BaseRecordCreateManyInput = {
@@ -319,6 +342,7 @@ export type BaseRecordCreateManyInput = {
   record?: string | null
   amount?: number | null
   isReimbursed?: boolean
+  categoryId?: number | null
 }
 
 export type BaseRecordUpdateManyMutationInput = {
@@ -336,6 +360,7 @@ export type BaseRecordUncheckedUpdateManyInput = {
   record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type BaseRecordOrderByRelevanceInput = {
@@ -351,11 +376,13 @@ export type BaseRecordCountOrderByAggregateInput = {
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   isReimbursed?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
 export type BaseRecordAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
 export type BaseRecordMaxOrderByAggregateInput = {
@@ -365,6 +392,7 @@ export type BaseRecordMaxOrderByAggregateInput = {
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   isReimbursed?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
 export type BaseRecordMinOrderByAggregateInput = {
@@ -374,11 +402,23 @@ export type BaseRecordMinOrderByAggregateInput = {
   record?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   isReimbursed?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
 export type BaseRecordSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+}
+
+export type BaseRecordListRelationFilter = {
+  every?: Prisma.BaseRecordWhereInput
+  some?: Prisma.BaseRecordWhereInput
+  none?: Prisma.BaseRecordWhereInput
+}
+
+export type BaseRecordOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -409,6 +449,147 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type BaseRecordCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput> | Prisma.BaseRecordCreateWithoutCategoryInput[] | Prisma.BaseRecordUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.BaseRecordCreateOrConnectWithoutCategoryInput | Prisma.BaseRecordCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.BaseRecordCreateManyCategoryInputEnvelope
+  connect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+}
+
+export type BaseRecordUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput> | Prisma.BaseRecordCreateWithoutCategoryInput[] | Prisma.BaseRecordUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.BaseRecordCreateOrConnectWithoutCategoryInput | Prisma.BaseRecordCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.BaseRecordCreateManyCategoryInputEnvelope
+  connect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+}
+
+export type BaseRecordUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput> | Prisma.BaseRecordCreateWithoutCategoryInput[] | Prisma.BaseRecordUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.BaseRecordCreateOrConnectWithoutCategoryInput | Prisma.BaseRecordCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.BaseRecordUpsertWithWhereUniqueWithoutCategoryInput | Prisma.BaseRecordUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.BaseRecordCreateManyCategoryInputEnvelope
+  set?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  disconnect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  delete?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  connect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  update?: Prisma.BaseRecordUpdateWithWhereUniqueWithoutCategoryInput | Prisma.BaseRecordUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.BaseRecordUpdateManyWithWhereWithoutCategoryInput | Prisma.BaseRecordUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.BaseRecordScalarWhereInput | Prisma.BaseRecordScalarWhereInput[]
+}
+
+export type BaseRecordUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput> | Prisma.BaseRecordCreateWithoutCategoryInput[] | Prisma.BaseRecordUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.BaseRecordCreateOrConnectWithoutCategoryInput | Prisma.BaseRecordCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.BaseRecordUpsertWithWhereUniqueWithoutCategoryInput | Prisma.BaseRecordUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.BaseRecordCreateManyCategoryInputEnvelope
+  set?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  disconnect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  delete?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  connect?: Prisma.BaseRecordWhereUniqueInput | Prisma.BaseRecordWhereUniqueInput[]
+  update?: Prisma.BaseRecordUpdateWithWhereUniqueWithoutCategoryInput | Prisma.BaseRecordUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.BaseRecordUpdateManyWithWhereWithoutCategoryInput | Prisma.BaseRecordUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.BaseRecordScalarWhereInput | Prisma.BaseRecordScalarWhereInput[]
+}
+
+export type BaseRecordCreateWithoutCategoryInput = {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  record?: string | null
+  amount?: number | null
+  isReimbursed?: boolean
+}
+
+export type BaseRecordUncheckedCreateWithoutCategoryInput = {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  record?: string | null
+  amount?: number | null
+  isReimbursed?: boolean
+}
+
+export type BaseRecordCreateOrConnectWithoutCategoryInput = {
+  where: Prisma.BaseRecordWhereUniqueInput
+  create: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput>
+}
+
+export type BaseRecordCreateManyCategoryInputEnvelope = {
+  data: Prisma.BaseRecordCreateManyCategoryInput | Prisma.BaseRecordCreateManyCategoryInput[]
+  skipDuplicates?: boolean
+}
+
+export type BaseRecordUpsertWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.BaseRecordWhereUniqueInput
+  update: Prisma.XOR<Prisma.BaseRecordUpdateWithoutCategoryInput, Prisma.BaseRecordUncheckedUpdateWithoutCategoryInput>
+  create: Prisma.XOR<Prisma.BaseRecordCreateWithoutCategoryInput, Prisma.BaseRecordUncheckedCreateWithoutCategoryInput>
+}
+
+export type BaseRecordUpdateWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.BaseRecordWhereUniqueInput
+  data: Prisma.XOR<Prisma.BaseRecordUpdateWithoutCategoryInput, Prisma.BaseRecordUncheckedUpdateWithoutCategoryInput>
+}
+
+export type BaseRecordUpdateManyWithWhereWithoutCategoryInput = {
+  where: Prisma.BaseRecordScalarWhereInput
+  data: Prisma.XOR<Prisma.BaseRecordUpdateManyMutationInput, Prisma.BaseRecordUncheckedUpdateManyWithoutCategoryInput>
+}
+
+export type BaseRecordScalarWhereInput = {
+  AND?: Prisma.BaseRecordScalarWhereInput | Prisma.BaseRecordScalarWhereInput[]
+  OR?: Prisma.BaseRecordScalarWhereInput[]
+  NOT?: Prisma.BaseRecordScalarWhereInput | Prisma.BaseRecordScalarWhereInput[]
+  id?: Prisma.IntFilter<"BaseRecord"> | number
+  createdAt?: Prisma.DateTimeFilter<"BaseRecord"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"BaseRecord"> | Date | string
+  record?: Prisma.StringNullableFilter<"BaseRecord"> | string | null
+  amount?: Prisma.FloatNullableFilter<"BaseRecord"> | number | null
+  isReimbursed?: Prisma.BoolFilter<"BaseRecord"> | boolean
+  categoryId?: Prisma.IntNullableFilter<"BaseRecord"> | number | null
+}
+
+export type BaseRecordCreateManyCategoryInput = {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  record?: string | null
+  amount?: number | null
+  isReimbursed?: boolean
+}
+
+export type BaseRecordUpdateWithoutCategoryInput = {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type BaseRecordUncheckedUpdateWithoutCategoryInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type BaseRecordUncheckedUpdateManyWithoutCategoryInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  record?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  isReimbursed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
 
 
 export type BaseRecordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -418,6 +599,8 @@ export type BaseRecordSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   record?: boolean
   amount?: boolean
   isReimbursed?: boolean
+  categoryId?: boolean
+  category?: boolean | Prisma.BaseRecord$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["baseRecord"]>
 
 
@@ -429,13 +612,19 @@ export type BaseRecordSelectScalar = {
   record?: boolean
   amount?: boolean
   isReimbursed?: boolean
+  categoryId?: boolean
 }
 
-export type BaseRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "record" | "amount" | "isReimbursed", ExtArgs["result"]["baseRecord"]>
+export type BaseRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "record" | "amount" | "isReimbursed" | "categoryId", ExtArgs["result"]["baseRecord"]>
+export type BaseRecordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  category?: boolean | Prisma.BaseRecord$categoryArgs<ExtArgs>
+}
 
 export type $BaseRecordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BaseRecord"
-  objects: {}
+  objects: {
+    category: Prisma.$CategoryPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     createdAt: Date
@@ -443,6 +632,7 @@ export type $BaseRecordPayload<ExtArgs extends runtime.Types.Extensions.Internal
     record: string | null
     amount: number | null
     isReimbursed: boolean
+    categoryId: number | null
   }, ExtArgs["result"]["baseRecord"]>
   composites: {}
 }
@@ -783,6 +973,7 @@ readonly fields: BaseRecordFieldRefs;
  */
 export interface Prisma__BaseRecordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  category<T extends Prisma.BaseRecord$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BaseRecord$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -818,6 +1009,7 @@ export interface BaseRecordFieldRefs {
   readonly record: Prisma.FieldRef<"BaseRecord", 'String'>
   readonly amount: Prisma.FieldRef<"BaseRecord", 'Float'>
   readonly isReimbursed: Prisma.FieldRef<"BaseRecord", 'Boolean'>
+  readonly categoryId: Prisma.FieldRef<"BaseRecord", 'Int'>
 }
     
 
@@ -834,6 +1026,10 @@ export type BaseRecordFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the BaseRecord
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
   /**
    * Filter, which BaseRecord to fetch.
    */
@@ -853,6 +1049,10 @@ export type BaseRecordFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
+  /**
    * Filter, which BaseRecord to fetch.
    */
   where: Prisma.BaseRecordWhereUniqueInput
@@ -870,6 +1070,10 @@ export type BaseRecordFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the BaseRecord
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
   /**
    * Filter, which BaseRecord to fetch.
    */
@@ -919,6 +1123,10 @@ export type BaseRecordFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
+  /**
    * Filter, which BaseRecord to fetch.
    */
   where?: Prisma.BaseRecordWhereInput
@@ -966,6 +1174,10 @@ export type BaseRecordFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the BaseRecord
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
   /**
    * Filter, which BaseRecords to fetch.
    */
@@ -1015,6 +1227,10 @@ export type BaseRecordCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
+  /**
    * The data needed to create a BaseRecord.
    */
   data: Prisma.XOR<Prisma.BaseRecordCreateInput, Prisma.BaseRecordUncheckedCreateInput>
@@ -1043,6 +1259,10 @@ export type BaseRecordUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the BaseRecord
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
   /**
    * The data needed to update a BaseRecord.
    */
@@ -1084,6 +1304,10 @@ export type BaseRecordUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
+  /**
    * The filter to search for the BaseRecord to update in case it exists.
    */
   where: Prisma.BaseRecordWhereUniqueInput
@@ -1110,6 +1334,10 @@ export type BaseRecordDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
+  /**
    * Filter which BaseRecord to delete.
    */
   where: Prisma.BaseRecordWhereUniqueInput
@@ -1130,6 +1358,25 @@ export type BaseRecordDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * BaseRecord.category
+ */
+export type BaseRecord$categoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Category
+   */
+  select?: Prisma.CategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Category
+   */
+  omit?: Prisma.CategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryInclude<ExtArgs> | null
+  where?: Prisma.CategoryWhereInput
+}
+
+/**
  * BaseRecord without action
  */
 export type BaseRecordDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1141,4 +1388,8 @@ export type BaseRecordDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the BaseRecord
    */
   omit?: Prisma.BaseRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BaseRecordInclude<ExtArgs> | null
 }

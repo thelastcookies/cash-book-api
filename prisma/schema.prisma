@@ -8,14 +8,31 @@ datasource db {
 }
 
 model BaseRecord {
-  id           Int      @id @default(autoincrement())
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
-  updatedAt    DateTime @updatedAt @map("updated_at")
-  record       String?  @db.VarChar(255)
-  amount       Float?   @default(0)
-  isReimbursed Boolean  @default(false) @map("is_reimbursed")
+  id           Int       @id @default(autoincrement())
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  record       String?   @db.VarChar(255)
+  amount       Float?    @default(0)
+  isReimbursed Boolean   @default(false) @map("is_reimbursed")
+  categoryId   Int?      @map("category_id")
+  category     Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@map("base_record")
+}
+
+/** 消费类别，供 AI 对录入记录自动分类，并允许手动增改查维护 */
+model Category {
+  id        Int          @id @default(autoincrement())
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime     @updatedAt @map("updated_at")
+  /** 类别名称，全局唯一 */
+  name      String       @unique @db.VarChar(50)
+  /** 备注说明，可为空 */
+  remark    String?      @db.VarChar(255)
+
+  records   BaseRecord[]
+
+  @@map("category")
 }
 
 model User {

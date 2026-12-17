@@ -25,6 +25,7 @@
   "include": [
     "src/**/*.ts",
     "prisma/**/*.ts",
+    ".env/types/**/*.d.ts",
     "esbuild.config.ts"
   ]
 }

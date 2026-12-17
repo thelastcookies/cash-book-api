@@ -10,6 +10,7 @@ router.get('/', recordController.list);
 router.get('/statistics', recordController.statistics);
 router.get('/:id', recordController.detail);
 router.post('/', recordController.save);
+router.post('/:id/classify', recordController.classify);
 router.put('/:id', recordController.save);
 router.delete('/:id', recordController.remove);
 

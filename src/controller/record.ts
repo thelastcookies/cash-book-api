@@ -1,7 +1,23 @@
 import type { Context } from 'koa';
 import { dayjs } from '../utils/date/index.ts';
 import type { RecordListQueryParams, RecordStatQueryParams } from '../service/types/index.d.ts';
-import { recordService } from '../service';
+import { aiService, recordService } from '../service';
+import logger from '../utils/log.ts';
+
+/** 触发 AI 分类并回写 categoryId：fire-and-forget，失败仅记日志，不影响主流程 */
+const classifyAsync = (recordId: number, recordText: string | null | undefined) => {
+  if (recordText === null || recordText === undefined || recordText.trim() === '') return;
+  aiService
+    .classifyRecord(recordText)
+    .then((categoryId) => {
+      // 无匹配类别时保持原状，不回写
+      if (categoryId === null) return;
+      return recordService.updateRecord(recordId, { categoryId });
+    })
+    .catch((err) => {
+      logger.error(`记录 ${recordId} AI 分类失败`, err);
+    });
+};
 
 export const save = async (ctx: Context) => {
   const req = ctx.request.body;
@@ -13,9 +29,16 @@ export const save = async (ctx: Context) => {
 
   let resBody;
   if (isUpdate) {
+    // 传入 categoryId 视为手动指定分类，直接落库且不触发 AI；record 文本变更且未手动指定时异步触发 AI 重分类
+    const isManualCategory = req.categoryId !== undefined && req.categoryId !== null;
     resBody = await recordService.updateRecord(id, req);
+    if (!isManualCategory && req.record !== undefined) {
+      classifyAsync(id, resBody.record);
+    }
   } else {
     resBody = await recordService.saveRecord(req);
+    // 新增记录：立即响应，AI 分类异步进行
+    classifyAsync(resBody.id, resBody.record);
   }
   ctx.status = isUpdate ? 200 : 201;
   ctx.body = resBody;
@@ -139,4 +162,39 @@ export const remove = async (ctx: Context) => {
   }
 
   ctx.body = await recordService.deleteRecord(id);
+};
+
+/**
+ * 手动触发 AI 分类：同步等待结果并返回分类后的记录。
+ * AI 未匹配到合适类别时 categoryId 保持原状，原样返回记录
+ */
+export const classify = async (ctx: Context) => {
+  const id = Number(ctx.params.id);
+  if (isNaN(id)) {
+    ctx.status = 400;
+    ctx.body = { msg: '无效的 ID 参数' };
+    return;
+  }
+
+  const record = await recordService.getRecordById(id);
+  if (!record) {
+    ctx.status = 404;
+    ctx.body = { msg: '记录不存在' };
+    return;
+  }
+  if (record.record === null || record.record.trim() === '') {
+    ctx.status = 400;
+    ctx.body = { msg: '记录内容为空，无法分类' };
+    return;
+  }
+
+  try {
+    const categoryId = await aiService.classifyRecord(record.record);
+    // 无匹配类别时不回写，保持原分类（可能为空）
+    ctx.body = categoryId === null ? record : await recordService.updateRecord(id, { categoryId });
+  } catch (err) {
+    logger.error(`记录 ${id} 手动 AI 分类失败`, err);
+    ctx.status = 502;
+    ctx.body = { msg: 'AI 分类服务暂不可用，请稍后重试' };
+  }
 };
