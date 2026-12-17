@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/thelastcookies/cash-book-api/compare/v0.3.0...v0.4.0) (2026-12-17)
+
+
+### Features
+
+* 新增订单的分类功能 ([bcf484e](https://github.com/thelastcookies/cash-book-api/commit/bcf484e9b7f2cd9c84099b7cf4b7a9240b3ec952))
+
 ## [0.3.0](https://github.com/thelastcookies/cash-book-api/compare/v0.2.0...v0.3.0) (2026-12-09)
 
 
