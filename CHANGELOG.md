@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/thelastcookies/cash-book-api/compare/v0.4.0...v0.4.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* 扩展查询列表接口 ([9f249ef](https://github.com/thelastcookies/cash-book-api/commit/9f249ef0e7d4d9939acb5482b5cad7456e4a0829))
+
 ## [0.4.0](https://github.com/thelastcookies/cash-book-api/compare/v0.3.0...v0.4.0) (2026-12-17)
 
 
