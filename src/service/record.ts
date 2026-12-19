@@ -19,6 +19,8 @@ export const getRecordList = (params: {
     take: params.take,
     where: params.where,
     orderBy: params.orderBy,
+    // 列表项携带分类信息，供前端做分类聚合展示
+    include: { category: { select: { id: true, name: true } } },
   });
 };
 
